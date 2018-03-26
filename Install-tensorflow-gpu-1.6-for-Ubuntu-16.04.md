@@ -7,7 +7,8 @@ My hardware and operating system. Check whether your system meets CUDA's require
 - Gigabyte GTX 1080
 - Ubuntu 16.04.2 Desktop X86_64
 - Intel i7 7700 CPU + 48G RAM
-![Native Linux Distribution Support in CUDA 9.1](12)
+
+![Native Linux Distribution Support in CUDA 9.1](https://github.com/ichbinblau/tfrecord_generator/blob/master/images/requirement.PNG)
 
 After the installation, you will have the following packages installed:
 - nvidia driver 390 
@@ -42,7 +43,7 @@ After the installation, you will have the following packages installed:
 ##  Install CUDA Toolkit 9.0
 
 1. Download [CUDA 9.0](https://developer.nvidia.com/cuda-90-download-archive). Choose `Linux -> x86_64 -> Ubuntu -> 16.04 -> runfile(local)`and download both the install and the patches.  Alternatively, you can also download the latest version. 
-![Download CUDA toolkit](123)
+![Download CUDA toolkit](https://github.com/ichbinblau/tfrecord_generator/blob/master/images/cuda-install.png)
 2. Run the command in the terminal 
     `sudo sh cuda_9.0.176_384.81_linux-run --override`
     
