@@ -1,5 +1,3 @@
-# Install tensorflow-gpu 1.6 for Ubuntu 16.04
-
 The document is to describe the steps I took to setup tensorflow for GPU-enabled Ubuntu 16.04. 
 
 # My Environment
