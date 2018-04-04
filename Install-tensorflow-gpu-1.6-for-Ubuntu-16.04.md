@@ -46,21 +46,16 @@ After the installation, you will have the following packages installed:
     `sudo sh cuda_9.0.176_384.81_linux-run --override`
     
 	It is an interactive installation process. Make choices as below:
-		> Do you accept the previously read EULA? 	accept/decline/quit: accept
-		> 
-		> 	Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 390.30?
-		> 	(y)es/(n)o/(q)uit: n
-		> 
-		> 	Install the CUDA 9.0 Toolkit? 	(y)es/(n)o/(q)uit: y
-		> 
-		> 	Enter Toolkit Location 	 [ default is /usr/local/cuda-9.0 ]:  
-		> 
-		> 	Do you want to install a symbolic link at /usr/local/cuda?
-		> 	(y)es/(n)o/(q)uit: y
-		> 
-		> 	Install the CUDA 9.0 Samples? 	(y)es/(n)o/(q)uit: y 
-		> 
-		> 	Enter CUDA Samples Location 	 [ default is /home/theresa]:
+
+	`Do you accept the previously read EULA? 	accept/decline/quit: accept`    
+        `Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 390.30?`        
+	`(y)es/(n)o/(q)uit: n`    
+        `Install the CUDA 9.0 Toolkit? 	(y)es/(n)o/(q)uit: y`        	
+        `Enter Toolkit Location 	 [ default is /usr/local/cuda-9.0 ]:`    
+        `Do you want to install a symbolic link at /usr/local/cuda?`    
+	`(y)es/(n)o/(q)uit: y`    
+        `Install the CUDA 9.0 Samples? 	(y)es/(n)o/(q)uit: y`    
+        `Enter CUDA Samples Location 	 [ default is /home/theresa]:`    
 
 3. Install patches as follow:
 	```
@@ -112,7 +107,8 @@ To create a new environment, there are two ways:
 	
 2. Alternatively, you can add all the dependencies in one config file (`environment.yml`)
 	and install the tensorflow in one command
-	$ conda env create -f environment.yml
+	
+        $ conda env create -f environment.yml
 	```
 	name: tensorflow1.6
 	channels:
