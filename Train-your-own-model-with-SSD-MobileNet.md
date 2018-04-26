@@ -1,29 +1,30 @@
 ## Download Tensorflow Model
 
- - Clone the TensorflowModel by running`git clone https://github.com/tensorflow/models.git` 
+ - Clone the TensorflowModel by running    
+    `git clone https://github.com/tensorflow/models.git` 
  - Download the pre-trained ssd mobilenet model [here](http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_11_06_2017.tar.gz). We will train our model on the pre-trained model which helps to save a lot of time
  
  ## Set up environment
- - Enter the Tensorflow directory
+ - Enter the Tensorflow directory    
     `cd models/research`
- - Activate the tensorflow1.6 environment built in this [tutorial](https://github.com/ichbinblau/tfrecord_generator/wiki/Install-tensorflow-gpu-1.6-for-Ubuntu-16.04#install-tensorflow)
+ - Activate the tensorflow1.6 environment built in this [tutorial](https://github.com/ichbinblau/tfrecord_generator/wiki/Install-tensorflow-gpu-1.6-for-Ubuntu-16.04#install-tensorflow)    
 	 `source activate tensorflow1.6`
- - Add TF-slim to PythonPath
+ - Add TF-slim to PythonPath    
     `protoc object_detection/protos/*.proto --python+out=.`   
     `export PYTHONPATH=$PYTHONPATH:$(pwd):$(pwd)/slim`
     
 ## Configurations
- - Create a folder for training
+ - Create a folder for training    
     `mkdir -p object_detection/ssd_model`
- - Create a folder for the pre-trained model
-	 `mkdir -p object_detection/ssd_model/ssd_mobilenet`
+ - Create a folder for the pre-trained model    
+	 `mkdir -p object_detection/ssd_model/ssd_mobilenet`    
 	 `tar xzvf ssd_mobilenet_v1_coco_11_06_2017.tar.gz -c object_detection/ssd_model/ssd_mobilenet`
- -  Copy the training dataset to the folder. We suppose the record files are located in the `models/research` directory
+ -  Copy the training dataset to the folder. We suppose the record files are located in the `models/research` directory    
 	 `cp test_train.record test_val.record object_detection/ssd_model`
-- Copy the sample configuration files to `ssd_model`
-	`cp object_detection/data/pascal_label_map.pbtxt object_detection/ssd_model/`  
+- Copy the sample configuration files to `ssd_model`    
+	`cp object_detection/data/pascal_label_map.pbtxt object_detection/ssd_model/`      
 	`cp object_detection/samples/configs/ssd_mobilenet_v1_pets.config object_detection/ssd_model/`
-- Update the configuration files
+- Update the configuration files    
 	The `pascal_label_map.pbtxt` file registers all the object classes.  Remove the unnecessary classes and add the classes you are going to train. eg.
 	
 		item {
@@ -79,7 +80,8 @@
     	    --pipeline_config_path=ssd_mobilenet_v1_pets.config \
     	    --train_dir=train_logs 2>&1 | tee logs/train_$now.txt &
 
- - Start the training by running `cd object_detection/VOC2012/ssd_mobilenet/ && ./train.sh`
+ - Start the training by running    
+    `cd object_detection/VOC2012/ssd_mobilenet/ && ./train.sh`
  - In the meantime, you can start the evaluation process. Create a script in `object_detection/ssd_model` named eval.sh
 	
         #!/bin/bash
