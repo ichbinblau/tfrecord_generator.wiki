@@ -34,6 +34,12 @@ After the installation, you will have the following packages installed:
     nvidia-390 - NVIDIA binary driver - version 390.30
     $ sudo apt-get install nvidia-390
 	```
+**Note**, if you don't see nvidia-390 or latest version from your repo. Add the nvidia driver repo:  
+   ```
+   $ sudo add-apt-repository ppa:graphics-drivers/ppa
+   $ sudo apt-get update
+   ```
+
 2. Reboot system for the new driver to work. You can check your installation status with the following commands.
 
     `$ nvidia-smi`
